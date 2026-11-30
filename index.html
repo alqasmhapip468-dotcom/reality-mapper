@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
 <title>REALITY MAPPER — استوديو الفوتوغرامتري وإعادة البناء ثلاثي الأبعاد</title>
-<meta name="description" content="REALITY MAPPER — برنامج مكتبي احترافي يحوّل صور الأجسام والغرف والمباني الحقيقية إلى نماذج ثلاثية الأبعاد قابلة للعرض والتنظيف والقياس والتصدير. يعمل محلياً، بأدوات مفتوحة المصدر، وبميزانية صفر." />
+<meta name="description" content="REALITY MAPPER — خدمة فوتوغرامتري قيد التطوير تحوّل صور الأجسام والغرف والمباني الحقيقية إلى نماذج ثلاثية الأبعاد قابلة للعرض والتنظيف والقياس والتصدير: تطبيق سطح مكتب لنظامي Windows وLinux يعمل محلياً دون إنترنت، ووضع أونلاين ترفع فيه صورك من الهاتف أو المتصفح فيعود إليك النموذج ثلاثي الأبعاد. بأدوات مفتوحة المصدر، وبميزانية صفر." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -202,6 +202,18 @@
   .st-bottom .ok{color:var(--green)} .st-bottom .wr{color:var(--amber)}
   .studio-cap{font-size:13.5px;color:var(--ink-3);margin-top:12px;text-align:center}
 
+  /* ---------- How it works ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:1000px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .step .s-n{font-family:var(--mono);font-size:13px;color:var(--cyan);direction:ltr;text-align:right;letter-spacing:.1em;display:block;margin-bottom:8px}
+  .step p{color:var(--ink-2);font-size:14.5px;margin:0}
+  .how-note{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;color:var(--ink-2);font-size:15px}
+  .how-note b{color:var(--ink)}
+  .how-note p{margin:0}
+  .how-note p+p{margin-top:8px}
+
   /* ---------- Tables ---------- */
   .tbl-wrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
   table{width:100%;border-collapse:collapse;font-size:14.5px}
@@ -306,6 +318,7 @@
       <span><b>REALITY MAPPER</b><small>استوديو إعادة البناء ثلاثي الأبعاد</small></span>
     </a>
     <div class="nav-links">
+      <a href="#how">كيف يعمل</a>
       <a href="#findings">الحقائق الحاسمة</a>
       <a href="#pipeline">خط المعالجة</a>
       <a href="#studio">الواجهة</a>
@@ -321,11 +334,11 @@
     <div class="status-row">
       <span class="chip"><span class="dot"></span> التقرير التأسيسي: <b>مكتمل — 16 قسماً</b></span>
       <span class="chip amber"><span class="dot"></span> الحالة: <b>بانتظار اعتماد خطة الـ30 يوماً</b></span>
-      <span class="chip">المنصة الأولى: <b>Windows Desktop</b></span>
+      <span class="chip">المنصات: <b>Windows · Linux · الهاتف · الويب</b></span>
     </div>
-    <h1>REALITY MAPPER قيد التطوير لتحويل صور الأجسام والغرف والمباني إلى نماذج <span class="hl">OBJ وPLY وSTL وGLB</span> على ويندوز.</h1>
-    <p class="hero-sub">REALITY MAPPER برنامج مكتبي مستقل للفوتوغرامتري: يستورد صور جسم أو غرفة أو مبنى، يفحص جودتها، يحسب مواقع الكاميرات، يعيد بناء الهندسة والخامات، ثم يتيح المعاينة والتنظيف والقياس والتصدير — كل ذلك محلياً على جهاز المستخدم، دون سحابة ودون اشتراكات.</p>
-    <p class="hero-sub-en">PROFESSIONAL DESKTOP PHOTOGRAMMETRY &amp; 3D RECONSTRUCTION STUDIO</p>
+    <h1>REALITY MAPPER قيد التطوير لتحويل صور الأجسام والغرف والمباني إلى نماذج <span class="hl">OBJ وPLY وSTL وGLB</span> — على Windows وLinux والهاتف.</h1>
+    <p class="hero-sub">REALITY MAPPER خدمة فوتوغرامتري للمستخدمين بوضعين يعيشان معاً: تطبيق سطح مكتب لنظامي Windows وLinux يعمل محلياً دون إنترنت — يستورد صور جسم أو غرفة أو مبنى، يفحص جودتها، يحسب مواقع الكاميرات، يعيد بناء الهندسة والخامات، ثم يتيح المعاينة والتنظيف والقياس والتصدير. ووضع أونلاين: ارفع صورك من الهاتف أو المتصفح، فيعود إليك النموذج ثلاثي الأبعاد جاهزاً للعرض والتصدير.</p>
+    <p class="hero-sub-en">PHOTOGRAMMETRY &amp; 3D RECONSTRUCTION — DESKTOP (WINDOWS · LINUX) &amp; ONLINE (PHONE · WEB)</p>
     <div class="hero-actions">
       <a class="btn primary" href="#pipeline">استكشف خط المعالجة</a>
       <a class="btn" href="#roadmap">خطة الـ30 يوماً</a>
@@ -345,12 +358,67 @@
       <div class="stat" role="listitem"><div class="n">$0</div><div class="l">الميزانية — أدوات مفتوحة المصدر فقط</div></div>
       <div class="stat" role="listitem"><div class="n">8</div><div class="l">مراحل في خط إعادة البناء</div></div>
       <div class="stat" role="listitem"><div class="n">5</div><div class="l">صيغ تصدير: OBJ · PLY · STL · GLB · glTF</div></div>
-      <div class="stat" role="listitem"><div class="n">100%</div><div class="l">معالجة محلية — دون اتصال أثناء البناء</div></div>
+      <div class="stat" role="listitem"><div class="n">2</div><div class="l">وضعا عمل: سطح مكتب محلي دون إنترنت + أونلاين من الهاتف والويب</div></div>
     </div>
   </div>
 </header>
 
 <main>
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="k">How it works</div>
+      <h2>كيف يعمل</h2>
+      <p>واجهة بسيطة بتدفق واحد للمستخدم النهائي — نفس الميزات ونفس الإضافات على كل المنصات، والأدوات الاحترافية محفوظة خلف قسم «متقدم» واحد لمن يطلبها.</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <span class="s-n">STEP 01</span>
+        <h3>ارفع الصور</h3>
+        <p>ارفع صورة أو عدة صور لجسم أو غرفة أو مبنى — من الهاتف أو المتصفح في الوضع الأونلاين، أو باستيرادها داخل تطبيق سطح المكتب.</p>
+      </article>
+      <article class="step reveal">
+        <span class="s-n">STEP 02</span>
+        <h3>افحص جودتها</h3>
+        <p>شاهد نتيجة فحص الجودة قبل أي معالجة: الضبابية والتعريض والدقة والصور المكررة — الفاحص يحذّر ولا يرفض تلقائياً.</p>
+      </article>
+      <article class="step reveal">
+        <span class="s-n">STEP 03</span>
+        <h3>ابدأ إعادة البناء</h3>
+        <p>اضغط «ابدأ إعادة البناء» وتابع التقدم الحقيقي عبر مراحل الخط الثماني — محلياً على جهازك، أو في طابور الخادم في الوضع الأونلاين.</p>
+      </article>
+      <article class="step reveal">
+        <span class="s-n">STEP 04</span>
+        <h3>استلم النموذج 3D</h3>
+        <p>يعود إليك النموذج ثلاثي الأبعاد: اعرضه في العارض، قِسه، نظّفه إن أردت، وصدّره بصيغ OBJ وPLY وSTL وGLB.</p>
+      </article>
+    </div>
+    <div class="profiles" style="margin-top:16px">
+      <article class="profile reveal">
+        <h3>Windows — سطح مكتب</h3>
+        <p>التطبيق الكامل يعمل محلياً على جهازك بمحرك COLMAP، دون إنترنت أثناء البناء.</p>
+      </article>
+      <article class="profile reveal">
+        <h3>Linux — سطح مكتب</h3>
+        <p>التطبيق الكامل نفسه بقاعدة الكود ذاتها — COLMAP مولود على Linux أصلاً، فهي أسهل إضافة.</p>
+      </article>
+      <article class="profile reveal">
+        <h3>الهاتف — رفع وعرض</h3>
+        <p>عميل رفع وعرض كتطبيق ويب تقدمي (PWA) يُثبَّت من المتصفح: ترفع الصور، وتستلم النموذج وتعاينه وتديره — المعالجة تتم على الخادم لا على الهاتف.</p>
+      </article>
+      <article class="profile reveal">
+        <h3>الويب — رفع وعرض</h3>
+        <p>عميل الرفع والعرض نفسه داخل المتصفح، يتحدث مع خادم المعالجة — وهذا الموقع هو واجهته الأولى.</p>
+      </article>
+    </div>
+    <div class="how-note reveal">
+      <p><b>خدمة للمستخدمين، لا أداة لشخص واحد:</b> لكل مستخدم حسابه الخاص، ومشاريعه معزولة عن مشاريع غيره، والمهام تدخل طابوراً عادلاً بين المستخدمين (مهمة واحدة في كل مرة) مع حماية من إساءة الاستخدام. لا نظام اشتراك الآن — نموذج الدفع يُقرر لاحقاً عندما يثبت الطلب.</p>
+      <p><b>الحالة بصراحة:</b> إعادة البناء الأونلاين ليست حية بعد — لا يوجد خادم إنتاج مبني حتى الآن، وقرار خادم الإنتاج لم يُحسم بعد. النموذج الأولي (M1) يُبنى على حاسوب Muse لإثبات الرحلة كاملة وقياس الأزمنة الحقيقية. الأداة الوحيدة العاملة فعلاً على هذه الصفحة اليوم هي محلّل جودة الصور في المتصفح، أسفل قسم خط المعالجة.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ============ FINDINGS ============ -->
 <section id="findings">
   <div class="wrap">
@@ -1089,7 +1157,7 @@
     
       <div class="rm-panel">
         <h3>04 — تقدير إعادة البناء على CPU</h3>
-        <p>احصل على تقدير تقريبي لمدة المعالجة بناءً على عدد الصور ودقتها ونوع المشهد، لتنظّم وقتك وتعرف حجم العمل المتوقع قبل تشغيل عملية التحويل على ويندوز.</p>
+        <p>احصل على تقدير تقريبي لمدة المعالجة بناءً على عدد الصور ودقتها ونوع المشهد، لتنظّم وقتك وتعرف حجم العمل المتوقع قبل تشغيل عملية التحويل.</p>
     
         <div class="rm-estimator-grid">
           <div class="rm-field">
@@ -2164,15 +2232,15 @@
         <div class="m-id"><span class="id">M1</span><span class="when">الآن — 30 يوماً</span></div>
         <div>
           <h3>إثبات الجدوى التقنية<span class="m-badge now">قيد الاعتماد</span></h3>
-          <p>إثبات إمكانية إعادة بناء جسم حقيقي من مجموعة صور، بأدوات مفتوحة، على أجهزة الشركة المتوسطة نفسها — بلا GPU وبلا أي خدمة مدفوعة.</p>
-          <div class="accept"><b>معيار القبول في اليوم 30:</b> نموذج ثلاثي الأبعاد أولي قابل للعرض والتصدير، ناتج من صور حقيقية على جهاز الشركة.</div>
+          <p>إثبات إمكانية إعادة بناء جسم حقيقي من مجموعة صور، بأدوات مفتوحة، على أجهزة الشركة المتوسطة نفسها — بلا GPU وبلا أي خدمة مدفوعة. النموذج الأولي للوضع الأونلاين يُبنى على حاسوب Muse: نثبت به الرحلة كاملة ونقيس أزمنة COLMAP الحقيقية قبل أي إنفاق. إعادة البناء الأونلاين ليست حية بعد: لا يوجد خادم إنتاج مبني، وقرار خادم الإنتاج (حاسوب المالك كخادم، أو خادم سحابي) ما زال بانتظار المالك.</p>
+          <div class="accept"><b>معايير القبول في اليوم 30:</b> نموذج ثلاثي الأبعاد أولي قابل للعرض والتصدير، ناتج من صور حقيقية على جهاز الشركة · اختبار رحلة كاملة من الهاتف: رفع صور من الهاتف ← إعادة بناء على حاسوب Muse (النموذج الأولي) ← عودة نموذج GLB يفتح في عارض الهاتف · بناء وتشغيل نسخة Linux المكتبية على حاسوب مرجعي (إضافة إلى Windows).</div>
         </div>
       </div>
       <div class="mile">
         <div class="m-id"><span class="id">M2</span><span class="when">2–3 أشهر</span></div>
         <div>
           <h3>النموذج العامل<span class="m-badge next">التالي</span></h3>
-          <p>برنامج مكتبي بسيط يستطيع: استيراد الصور، تشغيل محرك إعادة البناء، عرض النتيجة في عارض مستقل، وحفظ المشروع واستعادته.</p>
+          <p>برنامج مكتبي بسيط لنظامي Windows وLinux يستطيع: استيراد الصور، تشغيل محرك إعادة البناء، عرض النتيجة في عارض مستقل، وحفظ المشروع واستعادته.</p>
         </div>
       </div>
       <div class="mile">
@@ -2317,9 +2385,9 @@
   <div class="wrap foot-in">
     <div>
       <span class="mono" style="color:var(--ink-2);letter-spacing:.12em">REALITY MAPPER</span><br />
-      <span class="en" style="font-family:var(--mono);font-size:12px">Professional Desktop Photogrammetry &amp; 3D Reconstruction Studio</span>
+      <span class="en" style="font-family:var(--mono);font-size:12px">Photogrammetry &amp; 3D Reconstruction — Desktop (Windows · Linux) &amp; Online (Phone · Web)</span>
     </div>
-    <div>المبادئ الحاكمة: ميزانية صفر · أدوات مفتوحة مُتحقق من تراخيصها · معالجة محلية · لا وعود قبل القياس · خمس ميزات تعمل بموثوقية خير من خمسين نصف مكتملة.</div>
+    <div>المبادئ الحاكمة: ميزانية صفر · أدوات مفتوحة مُتحقق من تراخيصها · وضع محلي دون إنترنت على سطح المكتب ووضع أونلاين عبر الخادم · لا وعود قبل القياس · خمس ميزات تعمل بموثوقية خير من خمسين نصف مكتملة.</div>
   </div>
 </footer>
 
