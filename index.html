@@ -141,8 +141,7 @@
         }
     
         #rm-image-analyzer button,
-        #rm-image-analyzer select,
-        #rm-image-analyzer input[type="number"] {
+        #rm-image-analyzer select {
           font: inherit;
         }
     
@@ -398,62 +397,7 @@
           font-size: 13px;
         }
     
-        #rm-image-analyzer .rm-estimator-grid {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 13px;
-        }
-    
-        #rm-image-analyzer .rm-field label {
-          display: block;
-          font-size: 12px;
-          color: var(--muted);
-          margin-bottom: 7px;
-        }
-    
-        #rm-image-analyzer .rm-field input,
-        #rm-image-analyzer .rm-field select {
-          width: 100%;
-          background: #0d1722;
-          color: var(--text);
-          border: 1px solid var(--border);
-          border-radius: 8px;
-          padding: 11px;
-          outline: none;
-        }
-    
-        #rm-image-analyzer .rm-field input:focus,
-        #rm-image-analyzer .rm-field select:focus {
-          border-color: var(--accent);
-        }
-    
-        #rm-image-analyzer .rm-estimate-result {
-          background: #142630;
-          border: 1px solid #28534e;
-          border-radius: 10px;
-          padding: 15px;
-          margin-top: 15px;
-        }
-    
-        #rm-image-analyzer .rm-estimate-value {
-          color: var(--accent);
-          font-size: 21px;
-          font-weight: 800;
-        }
-    
-        #rm-image-analyzer .rm-estimate-sub {
-          font-size: 12px;
-          color: var(--muted);
-        }
-    
-        #rm-image-analyzer .rm-footer {
-          font-size: 11px;
-          color: var(--muted);
-          margin-top: 15px;
-          border-top: 1px solid var(--border);
-          padding-top: 12px;
-        }
-    
+
         #rm-image-analyzer .rm-hidden {
           display: none !important;
         }
@@ -497,9 +441,6 @@
             height: 65px;
           }
     
-          #rm-image-analyzer .rm-estimator-grid {
-            grid-template-columns: 1fr;
-          }
         }
       </style>
     
@@ -625,51 +566,7 @@
         </div>
       </div>
     
-      <div class="rm-panel">
-        <h3>04 — تقدير إعادة البناء على CPU</h3>
-        <p>احصل على تقدير تقريبي لمدة المعالجة بناءً على عدد الصور ودقتها ونوع المشهد، لتنظّم وقتك وتعرف حجم العمل المتوقع قبل تشغيل عملية التحويل.</p>
-    
-        <div class="rm-estimator-grid">
-          <div class="rm-field">
-            <label for="rm-estimate-count">عدد الصور</label>
-            <input type="number" id="rm-estimate-count" min="2" max="100000" value="50">
-          </div>
-    
-          <div class="rm-field">
-            <label for="rm-profile">مستوى جودة إعادة البناء</label>
-            <select id="rm-profile">
-              <option value="low">منخفض — معالجة أسرع</option>
-              <option value="medium" selected>متوسط — توازن بين السرعة والجودة</option>
-              <option value="high">عالٍ — معالجة أكثر تفصيلاً</option>
-            </select>
-          </div>
-        </div>
-    
-        <div class="rm-actions" style="justify-content:flex-start">
-          <button type="button" class="rm-btn rm-btn-primary" id="rm-estimate-button">ابدأ المقدّر</button>
-          <button type="button" class="rm-btn" id="rm-use-count">استخدام عدد الصور المحللة</button>
-        </div>
-    
-        <div class="rm-estimate-result" id="rm-estimate-result" aria-live="polite">
-          <div class="rm-estimate-sub">الوقت التقريبي لإعادة البناء</div>
-          <div class="rm-estimate-value" id="rm-time">بانتظار الحساب</div>
-    
-          <div style="height:12px"></div>
-    
-          <div class="rm-estimate-sub">نطاق الذاكرة المحتمل</div>
-          <div class="rm-estimate-value" id="rm-memory">—</div>
-    
-          <div style="height:10px"></div>
-          <div class="rm-estimate-sub" id="rm-estimate-note">
-            يعتمد التقدير على افتراضات عامة عن جهاز CPU مكتبي، وقد تختلف النتائج كثيراً حسب المعالج والذاكرة وحجم الصور والخوارزمية.
-          </div>
-        </div>
-      </div>
-    
-      <div class="rm-footer">
-        جميع عمليات تحليل الصور تتم داخل المتصفح باستخدام Canvas وJavaScript. لا يتم إرسال الصور أو بياناتها إلى خادم خارجي. قياسات جودة الصور مؤشرات تقنية أولية ولا تضمن نجاح إعادة البناء ثلاثي الأبعاد.
-      </div>
-    
+
       <script>
         (() => {
           "use strict";
@@ -1354,108 +1251,6 @@
             }).join("");
           }
     
-          function estimateReconstruction(count, profile) {
-            const n = Math.max(2, Math.floor(Number(count) || 2));
-    
-            const configurations = {
-              low: {
-                label: "منخفض",
-                minutesPerImage: 0.7,
-                memoryBase: 4,
-                memoryPerImage: 0.025,
-                overhead: 0.8
-              },
-    
-              medium: {
-                label: "متوسط",
-                minutesPerImage: 2.5,
-                memoryBase: 6,
-                memoryPerImage: 0.065,
-                overhead: 1.2
-              },
-    
-              high: {
-                label: "عالٍ",
-                minutesPerImage: 7,
-                memoryBase: 8,
-                memoryPerImage: 0.14,
-                overhead: 1.7
-              }
-            };
-    
-            const config = configurations[profile] || configurations.medium;
-    
-            const rawMinutes =
-              config.overhead * config.minutesPerImage *
-              Math.pow(n, 1.25);
-    
-            const minimumMinutes = rawMinutes * 0.5;
-            const maximumMinutes = rawMinutes * 2.5;
-    
-            const minimumMemory =
-              config.memoryBase +
-              config.memoryPerImage * n;
-    
-            const maximumMemory =
-              minimumMemory * 2.5 + 2;
-    
-            function formatDuration(minutes) {
-              if (minutes < 60) {
-                return Math.round(minutes) + " دقيقة";
-              }
-    
-              const hours = minutes / 60;
-    
-              if (hours < 48) {
-                return hours.toFixed(1) + " ساعة";
-              }
-    
-              return (hours / 24).toFixed(1) + " يوم";
-            }
-    
-            return {
-              count: n,
-              profile: config.label,
-              time: {
-                minimum: minimumMinutes,
-                maximum: maximumMinutes,
-                text: formatDuration(minimumMinutes) +
-                  " إلى " + formatDuration(maximumMinutes)
-              },
-              memory: {
-                minimum: minimumMemory,
-                maximum: maximumMemory,
-                text: Math.round(minimumMemory) +
-                  " إلى " + Math.round(maximumMemory) + " جيجابايت"
-              },
-              note:
-                "تقدير إرشادي واسع وليس نتيجة اختبار أداء. قد تزيد الذاكرة والمدة بشكل كبير مع الصور عالية الدقة والمشاهد المعقدة. قد لا تكفي ذاكرة الجهاز لبعض المشاريع، وقد تتطلب المعالجة الفعلية إعدادات مختلفة."
-            };
-          }
-    
-          function runEstimate() {
-            const count = Number($("rm-estimate-count").value);
-            const profile = $("rm-profile").value;
-    
-            if (!Number.isFinite(count) || count < 2 || count > 100000) {
-              $("rm-time").textContent = "عدد غير صالح";
-              $("rm-memory").textContent = "—";
-              $("rm-estimate-note").textContent =
-                "أدخل عدداً صحيحاً من الصور بين 2 و100000.";
-              return;
-            }
-    
-            const estimate = estimateReconstruction(count, profile);
-    
-            $("rm-time").textContent = estimate.time.text;
-            $("rm-memory").textContent = estimate.memory.text;
-    
-            $("rm-estimate-note").textContent =
-              "الصور: " + formatNumber(count) +
-              " | المستوى: " + estimate.profile +
-              " — " + estimate.note;
-          }
-    
           $("rm-select-files").addEventListener("click", event => {
             event.stopPropagation();
             filesInput.click();
@@ -1553,18 +1348,6 @@
             updateCounts();
           });
     
-          $("rm-estimate-button").addEventListener("click", runEstimate);
-    
-          $("rm-use-count").addEventListener("click", () => {
-            $("rm-estimate-count").value = images.length || 2;
-            runEstimate();
-          });
-    
-          $("rm-estimate-count").addEventListener("keydown", event => {
-            if (event.key === "Enter") runEstimate();
-          });
-    
-          runEstimate();
           updateCounts();
     
         })();
