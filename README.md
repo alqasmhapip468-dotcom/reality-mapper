@@ -2,19 +2,19 @@
 
 ## ما هذا؟
 
-REALITY MAPPER هو استوديو تصوير قياسي Photogrammetry لنظام Windows، قيد التطوير.
+REALITY MAPPER هو استوديو تصوير قياسي Photogrammetry، قيد التطوير — على Windows وLinux والهاتف.
 يحوّل صوراً حقيقية لجسم أو غرفة أو مبنى إلى نموذج ثلاثي الأبعاد بصيغ OBJ و PLY و STL و GLB.
-يعمل دون اتصال بالإنترنت أولاً، ويعتمد على المعالج CPU أولاً، وبدون ميزانية.
+سطح المكتب يعمل دون اتصال بالإنترنت، والهاتف والويب يعملان أونلاين. يعتمد على المعالج CPU أولاً، وبدون ميزانية.
 
 ## What is this?
 
-REALITY MAPPER is a Windows desktop photogrammetry studio, in development.
+REALITY MAPPER is a photogrammetry studio, in development — on Windows, Linux and phone.
 It turns photos of a real object, room or building into a 3D model in OBJ, PLY, STL and GLB formats.
-Offline-first, CPU-first, zero budget.
+Desktop works offline, phone and web work online. CPU-first, zero budget.
 
 ## حالة المشروع / Project status
 
-- النسخة المكتبية لنظام Windows قيد التطوير.
+- النسخ المكتبية (Windows وLinux) وتطبيق الهاتف قيد التطوير.
 - هذا الموقع نسخة معاينة Preview، ولا يوجد رابط تنزيل بعد.
 - لا يوجد نطاق خاص بعد، والنشر الحالي مؤقت على GitHub Pages.
 
